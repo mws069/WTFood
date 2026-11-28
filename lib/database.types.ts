@@ -107,33 +107,49 @@ export type Database = {
       }
       gt_items: {
         Row: {
+          created_by: string | null
           id: number
           ingredient_keys: string[]
           name_en: string | null
+          position: number
+          source: string
           tags: string[]
           test_case_id: number
           text_zh: string
           violates: string[]
         }
         Insert: {
+          created_by?: string | null
           id?: never
           ingredient_keys?: string[]
           name_en?: string | null
+          position?: number
+          source?: string
           tags?: string[]
           test_case_id: number
           text_zh: string
           violates?: string[]
         }
         Update: {
+          created_by?: string | null
           id?: never
           ingredient_keys?: string[]
           name_en?: string | null
+          position?: number
+          source?: string
           tags?: string[]
           test_case_id?: number
           text_zh?: string
           violates?: string[]
         }
         Relationships: [
+          {
+            foreignKeyName: "gt_items_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "gt_items_test_case_id_fkey"
             columns: ["test_case_id"]
@@ -448,36 +464,61 @@ export type Database = {
       }
       test_cases: {
         Row: {
+          checked_at: string | null
+          checked_by: string | null
           created_at: string
           created_by: string | null
+          gt_status: string
           id: number
           kind: string
+          notes: string | null
           photo_path: string
+          photo_sha256: string | null
           source: string | null
+          split: string
           tags: string[]
           venue: string | null
         }
         Insert: {
+          checked_at?: string | null
+          checked_by?: string | null
           created_at?: string
           created_by?: string | null
+          gt_status?: string
           id?: never
           kind: string
+          notes?: string | null
           photo_path: string
+          photo_sha256?: string | null
           source?: string | null
+          split?: string
           tags?: string[]
           venue?: string | null
         }
         Update: {
+          checked_at?: string | null
+          checked_by?: string | null
           created_at?: string
           created_by?: string | null
+          gt_status?: string
           id?: never
           kind?: string
+          notes?: string | null
           photo_path?: string
+          photo_sha256?: string | null
           source?: string | null
+          split?: string
           tags?: string[]
           venue?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "test_cases_checked_by_fkey"
+            columns: ["checked_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "test_cases_created_by_fkey"
             columns: ["created_by"]

@@ -72,3 +72,36 @@ export const restrictionsSchema = z
   .array(z.enum(RESTRICTION_KEYS as [string, ...string[]]))
   .min(1)
   .transform((keys) => [...new Set(keys)]);
+
+// ---------------------------------------------------------------- Lab test cases
+
+const tagList = z
+  .array(z.string().trim().toLowerCase().regex(/^[a-z0-9_]{1,30}$/))
+  .max(20)
+  .transform((tags) => [...new Set(tags)]);
+
+export const testCaseSchema = z.object({
+  kind: z.enum(["menu", "kiosk", "label"]),
+  venue: optionalText(120),
+  source: optionalText(200),
+  split: z.enum(["test", "kb"]),
+  tags: tagList,
+  notes: optionalText(1000),
+});
+
+export const newTestCaseSchema = testCaseSchema.extend({
+  photo_path: z.string().regex(/^[0-9a-f]{64}\.jpg$/),
+  photo_sha256: z.string().regex(/^[0-9a-f]{64}$/),
+});
+
+export const gtItemSchema = z.object({
+  id: z.number().int().positive().nullable(),
+  text_zh: z.string().trim().min(1).max(120),
+  name_en: optionalText(160),
+  ingredient_keys: z.array(z.enum(INGREDIENT_KEYS as [string, ...string[]])).transform((keys) => [...new Set(keys)]),
+  violates: z.array(z.enum(RESTRICTION_KEYS as [string, ...string[]])).transform((keys) => [...new Set(keys)]),
+  tags: z.array(z.enum(["slang", "handwritten", "hidden_ingredient"])).transform((keys) => [...new Set(keys)]),
+  source: z.enum(["manual", "model"]),
+});
+
+export const gtItemsSchema = z.array(gtItemSchema).max(150);

@@ -137,6 +137,7 @@ export const INGREDIENTS: Ingredient[] = [
   { key: "chicken_stock", label: "Chicken stock", categories: ["poultry", "meat"] },
   { key: "duck", label: "Duck", categories: ["poultry", "meat"] },
   { key: "goose", label: "Goose", categories: ["poultry", "meat"] },
+  { key: "pigeon", label: "Pigeon (squab)", categories: ["poultry", "meat"] },
   { key: "gelatin", label: "Gelatin", categories: ["gelatin"] },
 
   // Vegetables and others
