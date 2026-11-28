@@ -88,6 +88,10 @@ try {
     expect(`cannot read ${table}`, ((await u.from(table).select("id")).data ?? []).length === 0);
   }
   expect("cannot add test cases", blocked(await u.from("test_cases").insert({ photo_path: "x", kind: "menu" }).select()));
+  const photo = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xd9])], { type: "image/jpeg" });
+  expect("cannot upload Lab photos", (await u.storage.from("lab-photos").upload(`rls-user-${stamp}.jpg`, photo)).error !== null);
+  expect("cannot list Lab photos", ((await u.storage.from("lab-photos").list()).data ?? []).length === 0);
+  expect("anon cannot list Lab photos", ((await anon.storage.from("lab-photos").list()).data ?? []).length === 0);
 
   console.log("\nTeam member");
   const t = team.client;
@@ -110,6 +114,11 @@ try {
     expect("adds a ground-truth item", (await t.from("gt_items").insert({ test_case_id: tc.data.id, text_zh: "花生" })).error === null);
     await t.from("test_cases").delete().eq("id", tc.data.id);
   }
+  const teamPhoto = `rls-team-${stamp}.jpg`;
+  expect("uploads a Lab photo", (await t.storage.from("lab-photos").upload(teamPhoto, photo)).error === null);
+  expect("reads a Lab photo", (await t.storage.from("lab-photos").download(teamPhoto)).error === null);
+  expect("normal user cannot read it", (await u.storage.from("lab-photos").download(teamPhoto)).error !== null);
+  expect("deletes a Lab photo", ((await t.storage.from("lab-photos").remove([teamPhoto])).data ?? []).length === 1);
   expect("reads study responses", ((await t.from("study_responses").select("id")).data ?? []).length > 0);
 
   // Clean up test rows.

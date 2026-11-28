@@ -2,6 +2,19 @@
 
 Updated after every milestone. Newest entry on top.
 
+## 2026-11-28 · Milestone 7: Lab part 1 (test photos and ground truth)
+
+- **Lab → Test photos** (`/lab/tests`, team only): grid of all test photos with status (No answers yet / Not checked / Checked), item count and who added them; filters Test set / Knowledge base / Not checked.
+- **Upload** (`/lab/tests/new`): several photos at once. Each is resized and re-encoded in the browser (removes EXIF/GPS), stored in the private `lab-photos` bucket under its SHA-256 (the same photo can't be added twice; milestone 8 caches runs by this hash). Kind, venue, source, tags, and **Use for**: *Test set* or *Knowledge base only*.
+- **Ground-truth editor** (`/lab/tests/[id]`): photo next to the list (desktop) or above it (phone). Per item: Chinese text, correct English name, ingredients (type to search), **Not suitable for** (filled in from the ingredients by the rule engine, editable), tags slang / handwritten / hidden ingredient. Save bar at the bottom. "Mark as checked" stores who checked it and when.
+- **Suggest answers with AI**: a separate prompt (not the A2 one) and its own model setting `GT_MODEL` (default `LLM_MODEL`) pre-fill the items; they are marked "Suggested". **Only photos marked "Checked" will count in the evaluation.** To disclose in the report: ground truth was model-assisted and corrected by the team.
+- **Knowledge-base photos**: once checked, "Add these dishes to the knowledge base" turns every item that isn't a dish yet into a draft dish, so A3 learns from these photos but is never tested on them.
+- **Our collection imported** (`npm run lab:import`): 39 menu photos from the team folder (27 test set, 12 knowledge base only, split by photo hash), with suggested answers. Left out: 3 English-only UK menus, and one screenshot with a guest's name printed on the menu (privacy).
+- New ingredient **Pigeon (squab)** + term 乳鴿 (squab dishes had no meat ingredient before).
+- Migration `20261128000001_lab_photos.sql`: bucket + storage policies (team only), `test_cases.photo_sha256 / split / gt_status / checked_by / checked_at / notes`, `gt_items.created_by / position / source`.
+- Checks: 146 unit tests (new: `lib/lab.test.ts`), lint, types, build; RLS test now 60 checks incl. the photo bucket (normal user and logged-out visitor can't list, upload or download).
+- **Known issues:** the suggestion takes 1–1.5 min per photo and reads the same menu a bit differently each time (one more reason to check every item). No food labels in the collection yet – the team should add some.
+
 ## 2026-10-27 · Order card: restrictions, chat, categories
 
 - The order card is **grouped by kind of dish** (套餐 Set meal → 主菜 Main → 小食・點心 → 湯 → 配菜 → 甜品 Dessert → 飲品 Drink), each group with its Chinese name for the staff.

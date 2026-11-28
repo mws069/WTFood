@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ChevronRight } from "lucide-react";
+import { BookOpen, Camera, ChevronRight } from "lucide-react";
 import { IconTile } from "@/components/icon-tile";
 import { s } from "@/lib/strings";
 
@@ -16,6 +16,14 @@ export default function LabPage() {
           <span className="flex-1">
             <span className="block font-bold">{s.lab.knowledgeBase}</span>
             <span className="block text-sm text-muted">{s.lab.knowledgeBaseText}</span>
+          </span>
+          <ChevronRight className="text-muted" />
+        </Link>
+        <Link href="/lab/tests" className="card flex items-center gap-4 active:scale-[0.99]">
+          <IconTile icon={Camera} color="green" size="lg" />
+          <span className="flex-1">
+            <span className="block font-bold">{s.lab.testCases}</span>
+            <span className="block text-sm text-muted">{s.lab.testCasesText}</span>
           </span>
           <ChevronRight className="text-muted" />
         </Link>

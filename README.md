@@ -51,6 +51,7 @@ Logged-out visitors are sent to `/welcome` by `proxy.ts`. Users log in with user
 | `npm run db:types` | Regenerates `lib/database.types.ts` after a migration |
 | `npm run db:seed` | Fills the knowledge base. Ingredients are synced from `lib/ingredients.ts`; terms, dishes and phrases are only added if missing, so Lab edits are kept |
 | `npm run db:team -- add <email>` | Gives an account the team role (Lab access). Also `remove <email>` and `list` |
+| `npm run lab:import -- <folder> --as <username> [--suggest]` | Adds a folder of photos to the Lab as test photos (metadata removed, ~70 % test set / 30 % knowledge base only, no duplicates); `--suggest` pre-fills the answers with a model, to be checked in the Lab |
 | `npm run db:test-rls` | Checks the access rules for a logged-out visitor, a normal user and a team member (throwaway accounts) |
 | `npm run db:test-user -- <email> <password>` | Creates a confirmed test account (deletes it first if it exists) |
 | `npm test` | Runs the rule engine tests |
@@ -117,6 +118,7 @@ More on the results screen:
 | `OCR_MIN_CONFIDENCE` | Below this OCR confidence an item gets "Check" (default 0.7) |
 | `DEEPL_API_KEY` | DeepL API Free key for A1 translation (secret) |
 | `A3_MIN_SIMILARITY` | A3: minimum similarity for a dish match (default 0.75) |
+| `GT_MODEL` | Lab: model for suggested ground truth (default: `LLM_MODEL`) |
 | `TRANSLATE_MODEL` | Translator model, e.g. `gpt-6-luna` (default: `LLM_MODEL`) |
 | `TRANSCRIBE_MODEL` | Speech-to-text model (default `gpt-transcribe`) |
 | `TRANSLATE_DAILY_LIMIT` | Translations per user per day (default 100) |

@@ -194,6 +194,7 @@ export const TERMS: [string, string, string[]?, string?][] = [
   ["雞湯", "chicken_stock", ["鸡汤"]],
   ["鴨", "duck", ["鸭"]],
   ["鵝", "goose", ["鹅"]],
+  ["乳鴿", "pigeon", ["乳鸽", "鴿", "鸽"]],
   ["明膠", "gelatin", ["明胶"]],
   ["魚膠粉", "gelatin", ["鱼胶粉"], "Gelatin powder (despite the name usually from pork or beef)"],
   ["啫喱", "gelatin", [], "Jelly, often made with gelatin"],
