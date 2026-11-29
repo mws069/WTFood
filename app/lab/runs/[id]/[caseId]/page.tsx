@@ -84,10 +84,10 @@ export default async function ReviewPage({ params }: PageProps<"/lab/runs/[id]/[
           ) : (
             <p className="text-sm text-muted">{s.review.help}</p>
           )}
-          {!c.checked && <p className="text-sm font-semibold text-check">{s.runs.uncheckedNote}</p>}
+          {!c.checked && <p className="text-sm font-semibold text-check-ink">{s.runs.uncheckedNote}</p>}
           {run.approach !== "lens" && !result && <p className="card text-muted">{s.review.pending}</p>}
           {result?.error && (
-            <p className="card text-sm text-avoid">
+            <p className="card text-sm text-avoid-ink">
               {s.review.error} {result.error}
             </p>
           )}

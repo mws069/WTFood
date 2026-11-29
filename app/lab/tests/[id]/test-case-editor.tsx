@@ -80,7 +80,7 @@ function ItemEditor({ item, index, onChange, onRemove }: { item: GtItem; index: 
             </span>
           )}
         </span>
-        <button type="button" onClick={onRemove} className="grid size-10 place-items-center rounded-full text-avoid" aria-label={`${s.tests.gt.removeItem} ${index + 1}`}>
+        <button type="button" onClick={onRemove} className="grid size-10 place-items-center rounded-full text-avoid-ink" aria-label={`${s.tests.gt.removeItem} ${index + 1}`}>
           <Trash2 size={18} />
         </button>
       </div>
@@ -281,7 +281,7 @@ export function TestCaseEditor(props: {
                 </button>
               </div>
             ) : (
-              <button type="button" className="min-h-12 rounded-full border border-avoid font-semibold text-avoid" onClick={() => setConfirm("delete")}>
+              <button type="button" className="min-h-12 rounded-full border border-avoid font-semibold text-avoid-ink" onClick={() => setConfirm("delete")}>
                 {s.tests.deletePhoto}
               </button>
             )}

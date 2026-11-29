@@ -464,6 +464,8 @@ export const s = {
     studyText: "Answers from /study: confidence and choices with and without the app.",
     feedback: "Feedback",
     feedbackText: "Mistakes users reported from their results.",
+    demo: "Demo mode",
+    demoText: "One photo, A1, A2 and A3 side by side (for the video).",
   },
 
   tests: {
@@ -710,6 +712,29 @@ export const s = {
     unsafe: "Not suitable",
     error: "Couldn't send your answers. Please try again.",
     answerAll: "Please answer every question.",
+  },
+
+  demo: {
+    title: "Demo mode",
+    intro: "One photo, all three approaches side by side, for the presentation video. Each column is a real scan (counts towards your daily limit).",
+    photo: "Menu, kiosk or label photo",
+    choosePhoto: "Choose or take a photo",
+    changePhoto: "Change photo",
+    restrictions: "Check for",
+    restrictionsHelp: "As if a user had picked these restrictions.",
+    start: "Compare A1, A2 and A3",
+    again: "Run again",
+    waiting: "Reading the photo…",
+    found: (n: number) => (n === 1 ? "1 item" : `${n} items`),
+    time: (sec: string) => `${sec} s`,
+    failed: "This approach failed.",
+    noItems: "No items found.",
+    approaches: {
+      A1: { name: "A1 · OCR + dictionary", text: "Text recognition, machine translation and a dictionary of ingredient words. No AI model." },
+      A2: { name: "A2 · Vision model", text: "A vision-language model reads the photo and estimates the ingredients." },
+      A3: { name: "A3 · Hybrid", text: "The vision model reads the photo; ingredients come from our dish knowledge base where it knows the dish." },
+    },
+    fullscreen: "Full screen",
   },
 
   feedbackInbox: {

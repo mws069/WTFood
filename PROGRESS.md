@@ -2,6 +2,16 @@
 
 Updated after every milestone. Newest entry on top.
 
+## 2026-11-29 · Milestone 9b: demo mode, demo accounts, polish
+
+- **Lab → Demo mode** (`/lab/demo`): choose a photo and the restrictions to check for, then A1, A2 and A3 scan it at the same time; three columns fill live with items, verdicts and reasons, plus time, item count, OK/Check/Avoid counts and cost. Made for the presentation video; it is also the side-by-side compare view of the brief. Each column is a real scan (team daily limit).
+- `/api/scan`: team members may pass `restrictions` (demo only; normal users always get their own), and the "done" event now carries time and cost.
+- **Demo accounts**: `npm run db:demo-users` creates or resets demo.lactose / demo.vegan / demo.halal / demo.peanut @wtfood.maximilian-schiller.com, already onboarded. The shared password comes from `DEMO_PASSWORD` in `.env.local`; it is deliberately **not** in the README (no passwords in Git).
+- **Accessibility:** grey text darkened from #8c8c8c to #6e6e6e (was 3.4:1, now 5.1:1 on white) and green/amber/red text uses darker shades (the bright colours stay for pills, buttons and icons).
+- **Loading placeholders** for the Lab and the Lexicon.
+- Checks: 159 unit tests, lint, types, build. The demo mode needs a team login, so it is **not tested yet** – please try it on the preview.
+- **Known issues:** brand-blue link text is 4.1:1 (fine for large text, slightly under AA for small text); error toasts were not added – errors are shown inline next to the action, which works the same on phones.
+
 ## 2026-11-29 · Milestone 9a: user study and feedback inbox
 
 - **`/study`** (public, works without an account): consent → 3 real menus with a scenario each (shellfish allergy, no pork, vegetarian) → for 4 dishes per menu "Order / Ask staff first / Don't order" + confidence 1–5, **first with the photo only, then with WTFood's result** → 4 short questions → thank-you page showing which dishes were safe. Anonymous, stored in `study_responses`.

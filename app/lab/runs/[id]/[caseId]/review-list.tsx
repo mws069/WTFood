@@ -69,7 +69,7 @@ export function ReviewList({
     return (
       <section className="flex flex-col gap-2">
         <p className="text-sm font-semibold">{s.review.lensAnswered(answered, relevant.length)}</p>
-        {error && <p className="text-sm text-avoid">{s.review.saveFailed}</p>}
+        {error && <p className="text-sm text-avoid-ink">{s.review.saveFailed}</p>}
         {relevant.map((row) => (
           <article key={row.gt_item_id} className="card flex flex-col gap-2">
             <Expected row={row} />
@@ -84,7 +84,7 @@ export function ReviewList({
   if (resultId === null) return null;
   return (
     <section className="flex flex-col gap-2">
-      {error && <p className="text-sm text-avoid">{s.review.saveFailed}</p>}
+      {error && <p className="text-sm text-avoid-ink">{s.review.saveFailed}</p>}
       {rows.map((row) => (
         <article key={row.gt_item_id} className="card flex flex-col gap-3">
           <Expected row={row} />
@@ -148,7 +148,7 @@ export function ReviewList({
               </div>
             </>
           ) : (
-            <span className="inline-flex items-center gap-1 text-sm font-bold text-avoid">
+            <span className="inline-flex items-center gap-1 text-sm font-bold text-avoid-ink">
               <CircleX size={16} /> {s.review.notFound}
             </span>
           )}

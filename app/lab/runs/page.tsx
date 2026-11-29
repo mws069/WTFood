@@ -33,7 +33,7 @@ export default async function RunsPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold">
                     #{run.id} · {s.runs.progress(done, run.test_case_ids.length)}
-                    {run.finished_at && <span className="ml-2 text-sm font-semibold text-ok">{s.runs.finished}</span>}
+                    {run.finished_at && <span className="ml-2 text-sm font-semibold text-ok-ink">{s.runs.finished}</span>}
                   </span>
                   <span className="block truncate text-sm text-muted">
                     {s.runs.startedBy(names.get(run.started_by ?? "") ?? s.tests.unknownPerson, shortDate(run.started_at))}

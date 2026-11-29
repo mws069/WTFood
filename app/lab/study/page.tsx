@@ -71,7 +71,7 @@ export default async function StudyResultsPage() {
             {tiles.map((tile) => (
               <div key={tile.label} className="card flex flex-col gap-0.5 p-4">
                 <span className="text-xs font-semibold uppercase tracking-wide text-muted">{tile.label}</span>
-                <span className={`text-2xl font-extrabold ${tile.tone === "ok" ? "text-ok" : tile.tone === "avoid" ? "text-avoid" : ""}`}>{tile.value}</span>
+                <span className={`text-2xl font-extrabold ${tile.tone === "ok" ? "text-ok-ink" : tile.tone === "avoid" ? "text-avoid-ink" : ""}`}>{tile.value}</span>
                 {tile.sub && <span className="text-xs text-muted">{tile.sub}</span>}
               </div>
             ))}
