@@ -124,7 +124,7 @@ try {
   // Clean up test rows.
   await admin.from("dishes").delete().eq("id", verifiedDish!.id);
   await admin.from("staff_phrases").delete().eq("id", reviewedPhrase!.id);
-  await admin.from("study_responses").delete().eq("answers", {});
+  await admin.from("study_responses").delete().eq("answers", "{}");
 } finally {
   for (const id of created) await admin.auth.admin.deleteUser(id);
 }

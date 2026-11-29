@@ -2,6 +2,16 @@
 
 Updated after every milestone. Newest entry on top.
 
+## 2026-11-29 · Milestone 9a: user study and feedback inbox
+
+- **`/study`** (public, works without an account): consent → 3 real menus with a scenario each (shellfish allergy, no pork, vegetarian) → for 4 dishes per menu "Order / Ask staff first / Don't order" + confidence 1–5, **first with the photo only, then with WTFood's result** → 4 short questions → thank-you page showing which dishes were safe. Anonymous, stored in `study_responses`.
+- The WTFood results shown are the real A3 output for these photos (generated once, fixed in `lib/study.ts`). A3 gets all 12 study dishes right: every unsafe dish is Avoid or Check (e.g. 嫲嫲豆腐 "Grandma's tofu" contains pork, 乾炒牛肉河 may contain oyster sauce).
+- **Lab → User study** (`/lab/study`): share of participants confident with WTFood (≥ 4/5, target 85 %) vs. photo only, average confidence, correct choices and unsafe orders before → after, chart, comments, CSV.
+- **Lab → Feedback** (`/lab/feedback`): the "Report mistake" reports, with a link to the dish search and "Done" (deletes).
+- Fixed: the RLS test left empty rows in `study_responses`; it now cleans up (5 old test rows removed).
+- Checks: 159 unit tests (new: `lib/study.test.ts`), lint, types, build, RLS 60/60. The whole study was clicked through on localhost (phone size) and one test answer was sent, checked in the database and deleted again.
+- **To check by the team:** the "safe / not suitable" answers per dish in `lib/study.ts` come from our (not yet checked) ground truth: 星洲炒米, 乾炒牛肉河 (shellfish); 麻婆豆腐, 蝦乾肉鬆浸時菜 (pork); 嫲嫲豆腐, 蒜泥白肉 (not vegetarian).
+
 ## 2026-11-29 · Milestone 8: Lab part 2 (runs, metrics, charts, export)
 
 - **Runs** (`/lab/runs`): pick A1, A2, A3 or Google Lens, all test photos or only checked ones. The run page sends the photos one by one (two at a time) with a progress bar; stop and continue anytime, retry failed photos. Results are **cached by photo**: same photo + approach + config (model, A3 knowledge-base state, A1 OCR threshold) → no new model call, original time and cost kept.

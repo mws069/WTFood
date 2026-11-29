@@ -22,8 +22,8 @@ const FILTERS = [
   { key: "verified", label: s.lab.verified },
 ] as const;
 
-export function DishTable({ dishes }: { dishes: Row[] }) {
-  const [query, setQuery] = useState("");
+export function DishTable({ dishes, initialQuery = "" }: { dishes: Row[]; initialQuery?: string }) {
+  const [query, setQuery] = useState(initialQuery);
   const [status, setStatus] = useState<(typeof FILTERS)[number]["key"]>("all");
   const shown = dishes.filter((d) => (status === "all" || d.status === status) && dishMatches(d, query));
   const verified = dishes.filter((d) => d.status === "verified").length;
