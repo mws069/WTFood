@@ -7,11 +7,16 @@
   --color-brand-light: #e8f1ff;
   --color-page: #f5f6f8;
   --color-ink: #1f1f1f;
-  --color-muted: #8c8c8c;
+  /* Darker than the brief's #8c8c8c: small grey text needs 4.5:1 contrast (WCAG AA). */
+  --color-muted: #6e6e6e;
   --color-line: #e5e6eb;
   --color-ok: #00b578;
   --color-check: #ff8f1f;
   --color-avoid: #ff3141;
+  /* Verdict colours for text (the bright ones are for fills and icons). */
+  --color-ok-ink: #007a55;
+  --color-check-ink: #b35c00;
+  --color-avoid-ink: #c4142a;
 
   --radius-card: 16px;
 

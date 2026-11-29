@@ -38,7 +38,7 @@ export function DeleteAccount() {
           </button>
         </div>
       ) : (
-        <button type="button" className="min-h-12 rounded-full border border-avoid font-semibold text-avoid" onClick={() => setOpen(true)}>
+        <button type="button" className="min-h-12 rounded-full border border-avoid font-semibold text-avoid-ink" onClick={() => setOpen(true)}>
           {s.profile.deleteButton}
         </button>
       )}

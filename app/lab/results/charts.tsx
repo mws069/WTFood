@@ -57,7 +57,7 @@ function download(container: HTMLDivElement | null, name: string, type: "svg" | 
   img.src = svgUrl;
 }
 
-function Frame({ title, name, height, children }: { title: string; name: string; height: number; children: React.ReactElement }) {
+export function Frame({ title, name, height, children }: { title: string; name: string; height: number; children: React.ReactElement }) {
   const ref = useRef<HTMLDivElement>(null);
   const button = (type: "svg" | "png", label: string) => (
     <button type="button" onClick={() => download(ref.current, name, type)} className="inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-semibold ring-1 ring-line">

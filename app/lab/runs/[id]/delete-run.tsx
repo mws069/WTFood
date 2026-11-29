@@ -10,7 +10,7 @@ export function DeleteRun({ runId }: { runId: number }) {
   return (
     <button
       type="button"
-      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-avoid"
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-avoid-ink"
       disabled={pending}
       onClick={() => {
         if (window.confirm(s.runs.confirmDelete)) start(() => deleteRun(runId));

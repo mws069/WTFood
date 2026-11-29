@@ -17,10 +17,10 @@ export const maxDuration = 300;
 type CaseStatus = keyof typeof s.runs.caseStatus;
 const STATUS_CLASS: Record<CaseStatus, string> = {
   pending: "text-muted",
-  done: "text-ok",
+  done: "text-ok-ink",
   cached: "text-brand",
-  failed: "text-avoid",
-  unchecked: "text-check",
+  failed: "text-avoid-ink",
+  unchecked: "text-check-ink",
 };
 
 export default async function RunPage({ params }: PageProps<"/lab/runs/[id]">) {
@@ -124,7 +124,7 @@ export default async function RunPage({ params }: PageProps<"/lab/runs/[id]">) {
                     {r?.error && <span className="block max-w-56 truncate text-xs text-muted" title={r.error}>{r.error}</span>}
                   </td>
                   {!lens && <td className="p-3">{r && !r.error && c.checked ? `${foundBy.get(c.id) ?? 0} / ${c.gt.length}` : s.dashboard.notApplicable}</td>}
-                  <td className={`p-3 font-semibold ${falseSafeBy.get(c.id) ? "text-avoid" : ""}`}>{r && c.checked ? (falseSafeBy.get(c.id) ?? 0) : s.dashboard.notApplicable}</td>
+                  <td className={`p-3 font-semibold ${falseSafeBy.get(c.id) ? "text-avoid-ink" : ""}`}>{r && c.checked ? (falseSafeBy.get(c.id) ?? 0) : s.dashboard.notApplicable}</td>
                   {!lens && <td className="p-3">{secs(r?.latency_ms ?? null)}</td>}
                   {!lens && <td className="p-3">{usd(r?.cost_usd ?? null)}</td>}
                   <td className="p-3 text-right">

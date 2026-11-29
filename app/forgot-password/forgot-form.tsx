@@ -65,7 +65,7 @@ export function ForgotForm() {
 
         {secondsLeft > 0 ? (
           <p className="mt-2 text-sm font-medium text-muted" aria-live="polite">
-            {resent && <span className="block text-ok">{s.forgot.resent}</span>}
+            {resent && <span className="block text-ok-ink">{s.forgot.resent}</span>}
             {s.forgot.resendIn(secondsLeft)}
           </p>
         ) : (

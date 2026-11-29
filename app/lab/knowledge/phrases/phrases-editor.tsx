@@ -84,7 +84,7 @@ function PhraseCard({ phrase }: { phrase?: Phrase }) {
         {phrase && !dirty && (
           <button
             type="button"
-            className="min-h-12 rounded-full px-3 text-sm font-medium text-avoid"
+            className="min-h-12 rounded-full px-3 text-sm font-medium text-avoid-ink"
             disabled={pending}
             onClick={() => {
               if (!confirm(s.lab.confirmDelete)) return;

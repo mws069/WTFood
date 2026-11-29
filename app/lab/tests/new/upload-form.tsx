@@ -100,7 +100,7 @@ export function UploadForm() {
                     #{f.id} {s.tests.fileStatus[f.status]}
                   </Link>
                 ) : (
-                  <span className={`shrink-0 font-semibold ${f.status === "failed" ? "text-avoid" : "text-muted"}`}>{s.tests.fileStatus[f.status]}</span>
+                  <span className={`shrink-0 font-semibold ${f.status === "failed" ? "text-avoid-ink" : "text-muted"}`}>{s.tests.fileStatus[f.status]}</span>
                 )}
               </li>
             ))}

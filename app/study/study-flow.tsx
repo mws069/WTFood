@@ -266,7 +266,7 @@ export function StudyFlow() {
           <ul className="flex flex-col gap-1">
             {task.options.map((o) => (
               <li key={o.zh} className="flex items-center gap-2">
-                {o.unsafe ? <CircleX size={18} className="shrink-0 text-avoid" /> : <CircleCheck size={18} className="shrink-0 text-ok" />}
+                {o.unsafe ? <CircleX size={18} className="shrink-0 text-avoid-ink" /> : <CircleCheck size={18} className="shrink-0 text-ok-ink" />}
                 <span lang="zh-Hant" className="font-semibold">
                   {o.zh}
                 </span>

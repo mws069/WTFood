@@ -54,6 +54,7 @@ Logged-out visitors are sent to `/welcome` by `proxy.ts`. Users log in with user
 | `npm run lab:import -- <folder> --as <username> [--suggest]` | Adds a folder of photos to the Lab as test photos (metadata removed, ~70 % test set / 30 % knowledge base only, no duplicates); `--suggest` pre-fills the answers with a model, to be checked in the Lab |
 | `npm run db:test-rls` | Checks the access rules for a logged-out visitor, a normal user and a team member (throwaway accounts) |
 | `npm run db:test-user -- <email> <password>` | Creates a confirmed test account (deletes it first if it exists) |
+| `npm run db:demo-users` | Creates or resets the four demo accounts (needs `DEMO_PASSWORD` in `.env.local`) |
 | `npm test` | Runs the unit tests (rule engine, matching, Lab metrics, study scoring) |
 
 All tables from the brief exist, with Row Level Security on every table:
@@ -117,6 +118,21 @@ More on the results screen:
   - *Items found*, *correct names*, *time per photo* (median, p95), *cost per photo*.
   - Broken down by kind, restriction and item tag (slang, handwritten, hidden ingredient).
 - **Export**: CSV of all metrics and of every item and verdict; every chart as SVG or PNG.
+
+## Demo accounts
+
+Normal users (no Lab), already onboarded, for the presentation and testing. Created or reset with `npm run db:demo-users`; all four use the password in `DEMO_PASSWORD` (`.env.local` only, shared with the team privately, never in Git).
+
+| Restrictions | Email |
+|---|---|
+| Lactose | `demo.lactose@wtfood.maximilian-schiller.com` |
+| Vegan | `demo.vegan@wtfood.maximilian-schiller.com` |
+| Halal | `demo.halal@wtfood.maximilian-schiller.com` |
+| Peanut, tree nuts | `demo.peanut@wtfood.maximilian-schiller.com` |
+
+## Demo mode
+
+**Lab → Demo mode** (`/lab/demo`): pick a photo and restrictions, then A1, A2 and A3 scan it at the same time and fill three columns live (items, verdicts, time, cost). Each column is a real scan against the team member's daily limit.
 
 ## User study
 

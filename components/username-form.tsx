@@ -47,7 +47,7 @@ export function UsernameForm({ initial, onboarding }: { initial: string; onboard
         {pending ? s.common.working : onboarding ? s.username.submit : s.common.save}
       </button>
       {done && !onboarding && (
-        <p className="text-xs text-ok" role="status">
+        <p className="text-xs text-ok-ink" role="status">
           {s.username.saved}
         </p>
       )}

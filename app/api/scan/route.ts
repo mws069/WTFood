@@ -47,7 +47,7 @@ export type ResultItem = {
 export type ScanError = "onboarding" | "invalid_image" | "limit" | "failed" | "ocr_unavailable";
 export type ScanEvent =
   | { type: "item"; item: ResultItem }
-  | { type: "done"; approach: Approach; kind: Kind; remaining: number; rate: Rate | null }
+  | { type: "done"; approach: Approach; kind: Kind; remaining: number; rate: Rate | null; latency_ms: number; cost_usd: number | null }
   | { type: "error"; error: ScanError };
 
 const CERTAINTY_RANK = ["listed", "always", "usually", "sometimes"];
@@ -118,10 +118,15 @@ export async function POST(request: NextRequest) {
   // Users get the default approach; only the team may switch (for testing).
   const requested = form?.get("approach");
   const approach: Approach = profile.role === "team" && APPROACHES.includes(requested as Approach) ? (requested as Approach) : DEFAULT_APPROACH;
+  // Team only (Lab demo mode): check against other restrictions than their own.
+  const override = String(form?.get("restrictions") ?? "")
+    .split(",")
+    .filter((key) => RESTRICTION_KEYS.includes(key));
+  const restrictions = profile.role === "team" && override.length > 0 ? override : profile.restrictions;
   // Friends' restrictions for this scan only (never stored).
   const friends = String(form?.get("friends") ?? "")
     .split(",")
-    .filter((key) => RESTRICTION_KEYS.includes(key) && !profile.restrictions.includes(key));
+    .filter((key) => RESTRICTION_KEYS.includes(key) && !restrictions.includes(key));
 
   // Daily limit (configurable), counted before the model call: one scan per photo.
   const limit = Number(process.env.SCAN_DAILY_LIMIT) || 30;
@@ -145,7 +150,7 @@ export async function POST(request: NextRequest) {
     // A closed app ends the stream; the scan then simply finishes unseen.
     const send = (event: ScanEvent) => void writer.write(encoder.encode(JSON.stringify(event) + "\n")).catch(() => {});
     let position = 0;
-    const onItem: OnItem = (item, itemKind) => send({ type: "item", item: toResultItem(item, ++position, itemKind, profile.restrictions, friends) });
+    const onItem: OnItem = (item, itemKind) => send({ type: "item", item: toResultItem(item, ++position, itemKind, restrictions, friends) });
 
     try {
       const encoded =
@@ -167,7 +172,15 @@ export async function POST(request: NextRequest) {
         latency_ms: result.latency_ms,
         cost_usd: result.cost_usd,
       });
-      send({ type: "done", approach: result.approach, kind: result.kind, remaining: Math.max(0, limit - used), rate });
+      send({
+        type: "done",
+        approach: result.approach,
+        kind: result.kind,
+        remaining: Math.max(0, limit - used),
+        rate,
+        latency_ms: result.latency_ms,
+        cost_usd: result.cost_usd,
+      });
     } catch (error) {
       if (error instanceof OcrUnavailableError) console.error("ocr unavailable", error.message);
       else if (!(error instanceof ScanFailedError)) console.error("scan failed", error);

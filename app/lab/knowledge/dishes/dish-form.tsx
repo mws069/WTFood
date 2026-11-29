@@ -94,7 +94,7 @@ export function DishForm({ id, initial }: { id: number | null; initial: DishForm
                   </option>
                 ))}
               </select>
-              <button type="button" onClick={() => set("ingredients", values.ingredients.filter((_, i) => i !== n))} className="min-h-12 rounded-full px-3 text-sm font-medium text-avoid" aria-label={`${s.lab.remove} ${ing.key}`}>
+              <button type="button" onClick={() => set("ingredients", values.ingredients.filter((_, i) => i !== n))} className="min-h-12 rounded-full px-3 text-sm font-medium text-avoid-ink" aria-label={`${s.lab.remove} ${ing.key}`}>
                 {s.lab.remove}
               </button>
             </div>
@@ -154,7 +154,7 @@ export function DishForm({ id, initial }: { id: number | null; initial: DishForm
                 </button>
               </div>
             ) : (
-              <button type="button" className="min-h-12 rounded-full border border-avoid font-semibold text-avoid" onClick={() => setConfirmDelete(true)}>
+              <button type="button" className="min-h-12 rounded-full border border-avoid font-semibold text-avoid-ink" onClick={() => setConfirmDelete(true)}>
                 {s.lab.delete}
               </button>
             )}

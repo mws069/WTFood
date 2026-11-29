@@ -8,7 +8,7 @@ function Card({ label, value, sub, help, tone }: { label: string; value: string;
   return (
     <div className="card flex flex-col gap-0.5 p-4" title={help}>
       <span className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</span>
-      <span className={`text-2xl font-extrabold ${tone === "ok" ? "text-ok" : tone === "avoid" ? "text-avoid" : ""}`}>{value}</span>
+      <span className={`text-2xl font-extrabold ${tone === "ok" ? "text-ok-ink" : tone === "avoid" ? "text-avoid-ink" : ""}`}>{value}</span>
       {sub && <span className="text-xs text-muted">{sub}</span>}
     </div>
   );
