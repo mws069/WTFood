@@ -75,7 +75,7 @@ function footer(slide, n, blue = false, left = null) {
   if (n) text(slide, String(n), 1700, 1020, 100, 34, { size: 20, bold: true, color: blue ? "DCE9FF" : C.muted, align: "right", valign: "middle" });
 }
 // Alt text for screen readers instead of the file path.
-const ALT = { "app-icon.png": "WTFood app icon", "lena.jpg": "Lena, an exchange student, in front of the Hong Kong skyline", "diner.jpg": "Lena at a Chinese-only menu, wondering about shrimp and oyster sauce", "video-poster.jpg": "Pitch video: WTFood, know what you eat", "phone.png": "WTFood results for a noodle menu, shellfish allergy", "qr-code.jpg": "QR code to wtfood.maximilian-schiller.com", "play.png": "Play the pitch video" };
+const ALT = { "app-icon.png": "WTFood app icon", "lena.jpg": "Lena, an exchange student, in front of the Hong Kong skyline", "diner.jpg": "Lena at a Chinese-only menu, wondering about shrimp and oyster sauce", "video-poster.jpg": "Pitch video: WTFood, know what you eat", "phone.png": "WTFood results for a noodle menu, shellfish allergy", "qr-code.jpg": "QR code to wtfood.maximilian-schiller.com", "play.png": "Play the pitch video", "mockup.png": "Two phones showing the WTFood home screen and the results for a noodle menu" };
 function newSlide(section, blue = false) {
   const s = pres.addSlide({ sectionTitle: section });
   const add = s.addImage.bind(s);
@@ -101,7 +101,7 @@ pres.addSection({ title: "Intro" });
 let s = newSlide("Intro", true);
 s.addImage({ path: img("app-icon.png"), x: P(120), y: P(136), w: P(150), h: P(150) });
 text(s, "WTFood", 302, 150, 800, 120, { size: 112, bold: true, color: C.white, valign: "middle" });
-s.addImage({ path: img("lena.jpg"), x: P(940), y: P(300), w: P(860), h: P(484), rounding: false });
+s.addImage({ path: img("mockup.png"), x: P(1040), y: P(90), w: P(780), h: P(764), shadow: { type: "outer", color: "06286E", opacity: 0.35, blur: 24, offset: 14, angle: 90 } });
 text(s, [{ text: "Know what", options: { breakLine: true, color: C.white } }, { text: "you eat.", options: { color: C.soft } }], 120, 360, 800, 220, { size: 96, bold: true, lh: 0.98 });
 text(s, "An AI menu checker for students with dietary restrictions in Hong Kong", 120, 600, 780, 110, { size: 36, color: C.softText, lh: 1.3 });
 let px = 120;
