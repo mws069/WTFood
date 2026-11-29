@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BarChart3, BookOpen, Camera, ChevronRight, Play } from "lucide-react";
+import { BarChart3, BookOpen, Camera, ChevronRight, MessageSquareWarning, Play, Users } from "lucide-react";
 import { IconTile } from "@/components/icon-tile";
 import { s } from "@/lib/strings";
 
@@ -40,6 +40,22 @@ export default function LabPage() {
           <span className="flex-1">
             <span className="block font-bold">{s.lab.results}</span>
             <span className="block text-sm text-muted">{s.lab.resultsText}</span>
+          </span>
+          <ChevronRight className="text-muted" />
+        </Link>
+        <Link href="/lab/study" className="card flex items-center gap-4 active:scale-[0.99]">
+          <IconTile icon={Users} color="teal" size="lg" />
+          <span className="flex-1">
+            <span className="block font-bold">{s.lab.study}</span>
+            <span className="block text-sm text-muted">{s.lab.studyText}</span>
+          </span>
+          <ChevronRight className="text-muted" />
+        </Link>
+        <Link href="/lab/feedback" className="card flex items-center gap-4 active:scale-[0.99]">
+          <IconTile icon={MessageSquareWarning} color="pink" size="lg" />
+          <span className="flex-1">
+            <span className="block font-bold">{s.lab.feedback}</span>
+            <span className="block text-sm text-muted">{s.lab.feedbackText}</span>
           </span>
           <ChevronRight className="text-muted" />
         </Link>

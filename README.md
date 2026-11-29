@@ -54,7 +54,7 @@ Logged-out visitors are sent to `/welcome` by `proxy.ts`. Users log in with user
 | `npm run lab:import -- <folder> --as <username> [--suggest]` | Adds a folder of photos to the Lab as test photos (metadata removed, ~70 % test set / 30 % knowledge base only, no duplicates); `--suggest` pre-fills the answers with a model, to be checked in the Lab |
 | `npm run db:test-rls` | Checks the access rules for a logged-out visitor, a normal user and a team member (throwaway accounts) |
 | `npm run db:test-user -- <email> <password>` | Creates a confirmed test account (deletes it first if it exists) |
-| `npm test` | Runs the unit tests (rule engine, matching, Lab metrics) |
+| `npm test` | Runs the unit tests (rule engine, matching, Lab metrics, study scoring) |
 
 All tables from the brief exist, with Row Level Security on every table:
 - Users read and change only their own profile (nickname, restrictions, consent date). Restrictions can't be stored without consent.
@@ -117,6 +117,16 @@ More on the results screen:
   - *Items found*, *correct names*, *time per photo* (median, p95), *cost per photo*.
   - Broken down by kind, restriction and item tag (slang, handwritten, hidden ingredient).
 - **Export**: CSV of all metrics and of every item and verdict; every chart as SVG or PNG.
+
+## User study
+
+- **`/study`** (public, no login): consent, then 3 real menus from our collection (`public/study/`, own photos, metadata removed), each with a scenario (shellfish allergy, no pork, vegetarian). For 4 dishes per menu the participant chooses *Order / Ask staff first / Don't order* and rates their confidence (1–5): first with the photo only (any tool they normally use), then with WTFood's result. Then: how easy to understand, would they use it, background and own restriction (optional), comment. Stored anonymously in `study_responses` (no user id).
+- WTFood's results in the study are fixed (`lib/study.ts`): generated once with the real A3 pipeline, so every participant sees the same.
+- **Lab → User study** (`/lab/study`): participants, share confident with WTFood (average confidence ≥ 4/5, target 85 %) vs. photo only, correct choices and unsafe dishes ordered before → after, chart, comments, CSV export.
+
+## Feedback
+
+**Lab → Feedback** (`/lab/feedback`): reports from "Report mistake" (dish, verdict shown, approach, comment; not who sent it). "Knowledge base" opens the dish search with the dish's text; "Done" deletes the report.
 
 ## OCR service and A1
 
