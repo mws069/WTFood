@@ -2,6 +2,12 @@
 
 Updated after every milestone. Newest entry on top.
 
+## 2026-11-30 · Report extended, slides as PowerPoint
+
+- **Report** now 6 pages incl. references (upper half of the 4–6 page limit): new tables for the data, proposal targets vs. results, typical A3 failures with photo IDs, the study per unsuitable dish and the pros and cons of AI for this problem; a figure with a real A3 result; a fairness paragraph. Finding added: all 12 unsafe orders with WTFood went against the app's own Avoid/Check.
+- **Slides as PowerPoint** `report/slides/WTFood-slides.pptx` (built by `report/slides/build-pptx.cjs`): same 17 slides, editable text, native charts, speaker notes, sections. Uses the font Manrope: install `report/slides/fonts/Manrope-Regular.ttf` and `Manrope-Bold.ttf` (double-click) before opening, otherwise PowerPoint falls back to a serif font. Canva has Manrope built in (upload the .pptx there).
+- Not checked visually in PowerPoint yet (no automated export here): please open it once after installing the fonts.
+
 ## 2026-11-29 · Milestone 10: final evaluation, report, slides, pitch video page
 
 - **Final runs** on the 27 test photos: A1 #1 (safety recall 45.9 %), A2 #2 (93.6 %), A3 #3 (93.2 %); all photos ran, one A1 photo (OCR error 500) was retried. Numbers, failure cases and study results in `REPORT_NOTES.md`; raw tables in `report/data/`.
