@@ -2,6 +2,19 @@
 
 Updated after every milestone. Newest entry on top.
 
+## 2026-11-29 · Milestone 8: Lab part 2 (runs, metrics, charts, export)
+
+- **Runs** (`/lab/runs`): pick A1, A2, A3 or Google Lens, all test photos or only checked ones. The run page sends the photos one by one (two at a time) with a progress bar; stop and continue anytime, retry failed photos. Results are **cached by photo**: same photo + approach + config (model, A3 knowledge-base state, A1 OCR threshold) → no new model call, original time and cost kept.
+- **Review per photo** (`/lab/runs/[run]/[photo]`): correct items vs. found items, automatic matching by the Chinese text (correctable by hand), verdict per unsuitable restriction, "English name correct?" for translation accuracy, list of extra items, links to the other runs of the same photo.
+- **Google Lens baseline**: per unsuitable item, Yes/No "would a student notice it from the Lens translation alone?".
+- **Results** (`/lab/results`): metrics per approach (safety recall with 95 % target, dangerous greens with links, warning precision, check rate, items found, correct names, median/p95 time, cost per photo), charts (safety recall, quality, time, safety recall by restriction), breakdowns by kind, restriction and tag. Only **checked** test photos count.
+- **Export**: CSV of metrics (overall + all breakdowns) and of every item with its verdict for each restriction; each chart as SVG or PNG.
+- Shared `lib/scan-verdict.ts`: the Lab turns items into verdicts exactly like the scan does.
+- Migration `20261129000001_lab_runs.sql`: `runs.test_case_ids / use_cache / finished_at`, `run_results.created_at / cached_from` (one result per photo and run), `item_matches.manual / lens_noticed / updated_by / updated_at` (one row per item and result).
+- Checks: 155 unit tests (new: `lib/lab-metrics.test.ts`), lint, types, build, RLS 60/60. Sanity check on the real data: a "perfect" answer set gives 100 % safety recall and 100 % items found on the 27 test photos (645 items).
+- **Not tested yet with a real run** (needs a team login): please start one A2 run on the preview and check the progress, a review page and the results page.
+- **Known issues:** the side-by-side compare of all approaches on one photo is done via "Other runs of this photo" links, not one combined screen (planned for the demo mode in milestone 9). The user-study numbers come with `/study` in milestone 9.
+
 ## 2026-11-28 · Milestone 7: Lab part 1 (test photos and ground truth)
 
 - **Lab → Test photos** (`/lab/tests`, team only): grid of all test photos with status (No answers yet / Not checked / Checked), item count and who added them; filters Test set / Knowledge base / Not checked.

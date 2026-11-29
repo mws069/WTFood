@@ -54,7 +54,7 @@ Logged-out visitors are sent to `/welcome` by `proxy.ts`. Users log in with user
 | `npm run lab:import -- <folder> --as <username> [--suggest]` | Adds a folder of photos to the Lab as test photos (metadata removed, ~70 % test set / 30 % knowledge base only, no duplicates); `--suggest` pre-fills the answers with a model, to be checked in the Lab |
 | `npm run db:test-rls` | Checks the access rules for a logged-out visitor, a normal user and a team member (throwaway accounts) |
 | `npm run db:test-user -- <email> <password>` | Creates a confirmed test account (deletes it first if it exists) |
-| `npm test` | Runs the rule engine tests |
+| `npm test` | Runs the unit tests (rule engine, matching, Lab metrics) |
 
 All tables from the brief exist, with Row Level Security on every table:
 - Users read and change only their own profile (nickname, restrictions, consent date). Restrictions can't be stored without consent.
@@ -104,6 +104,19 @@ More on the results screen:
 ### Ask staff (translator)
 
 `/ask` and the card per dish: the student types or speaks English → spoken Hong Kong Cantonese (Traditional Chinese + Jyutping), shown big for the staff; the staff speaks or types their answer → English. `POST /api/translate` (`mode`: `say`, `listen`, `dish`), OpenAI for translation (`TRANSLATE_MODEL`) and speech-to-text (`TRANSCRIBE_MODEL`). Limit `TRANSLATE_DAILY_LIMIT` (default 100, table `usage_quota`). Audio and text are never stored. Ready-made phrases per restriction plus general ones (`restriction_key = 'general'`). **My allergy card**: one text in Cantonese with all of the user's restrictions (`mode: card`), written once and then kept on the phone. **Offline:** the service worker keeps the Ask-staff page and the app's static files; without a connection every page opens Ask staff (ready-made phrases and the allergy card work, translating needs a connection).
+
+## Lab evaluation
+
+- **Runs** (`/lab/runs`): one approach (A1, A2, A3) over the test-set photos. The browser sends the photos one by one (two at a time), so no request runs longer than one model call; a run can be stopped and continued, failed photos tried again. A result is **reused** for the same photo, approach and config (model; for A3 also the number of dishes and their last change; for A1 the OCR threshold and number of terms), so a rerun costs nothing. Reused results keep their original time and cost.
+- **Google Lens baseline**: a run of type "Google Lens (by hand)". For every item that is unsuitable for some restriction, a team member answers whether the Google Lens translation alone would let a student notice it.
+- **Review** (`/lab/runs/[run]/[photo]`): the correct items next to what the approach found. Matching is automatic (character bigrams of the Chinese text, one-to-one, at least 0.5) and can be corrected by hand; "English name correct?" gives the translation accuracy.
+- **Results** (`/lab/results`): the latest run of each approach (or any picked run), on **checked** test photos only. Metrics are computed on every view (`lib/lab-metrics.ts`, unit-tested), never stored:
+  - *Safety recall*: over all (item, unsuitable restriction) pairs, the share not shown as OK; items the approach did not find count as failures. Target 95 %.
+  - *Dangerous greens*: those failures, with links to inspect them.
+  - *Warning precision*: of all Check/Avoid verdicts (found items × every restriction), the share that was needed. *Check rate*: share of Check verdicts. Note: non-halal meat is a Check for halal by design, so it lowers the precision for halal.
+  - *Items found*, *correct names*, *time per photo* (median, p95), *cost per photo*.
+  - Broken down by kind, restriction and item tag (slang, handwritten, hidden ingredient).
+- **Export**: CSV of all metrics and of every item and verdict; every chart as SVG or PNG.
 
 ## OCR service and A1
 
