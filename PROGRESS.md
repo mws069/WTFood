@@ -2,6 +2,14 @@
 
 Updated after every milestone. Newest entry on top.
 
+## 2026-11-29 · Milestone 10: final evaluation, report, slides, pitch video page
+
+- **Final runs** on the 27 test photos: A1 #1 (safety recall 45.9 %), A2 #2 (93.6 %), A3 #3 (93.2 %); all photos ran, one A1 photo (OCR error 500) was retried. Numbers, failure cases and study results in `REPORT_NOTES.md`; raw tables in `report/data/`.
+- **Report** `report/WTFood-report.pdf` (Phase 2 LaTeX template, 4 pages incl. references, tables and pgfplots figures).
+- **Slides** `report/slides/WTFood-slides.pdf` (17 slides, 16:9) in the app's design: Manrope, WTFood blue, white cards, verdict colours, the real app icon; built as HTML from the final numbers and printed with headless Chrome.
+- **`/explained`** (public): the 90-second pitch video (compressed to 11 MB) with the three steps and links to the app and the study. `.mp4` files are now excluded from the login check.
+- Ground truth: 35 photos were bulk-marked as checked without item-by-item review (noted on each photo); 4 were checked by the team. The report names this as a limitation.
+
 ## 2026-11-29 · Milestone 9b: demo mode, demo accounts, polish
 
 - **Lab → Demo mode** (`/lab/demo`): choose a photo and the restrictions to check for, then A1, A2 and A3 scan it at the same time; three columns fill live with items, verdicts and reasons, plus time, item count, OK/Check/Avoid counts and cost. Made for the presentation video; it is also the side-by-side compare view of the brief. Each column is a real scan (team daily limit).
