@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/database.types";
 
 // Pages anyone can open without being logged in.
-const PUBLIC_PATHS = ["/welcome", "/signup", "/login", "/forgot-password", "/privacy", "/study"];
+const PUBLIC_PATHS = ["/welcome", "/signup", "/login", "/forgot-password", "/privacy", "/study", "/explained"];
 
 function isPublic(pathname: string) {
   return PUBLIC_PATHS.includes(pathname) || pathname.startsWith("/auth/");

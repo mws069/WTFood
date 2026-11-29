@@ -671,6 +671,21 @@ export const s = {
     study: "User study",
   },
 
+  explained: {
+    title: "WTFood explained",
+    kicker: "In 90 seconds",
+    headline: "Know what you eat.",
+    intro: "Lena is on exchange in Hong Kong and allergic to shellfish. The menu is only in Chinese. Here's how WTFood helps her order safely.",
+    steps: [
+      { title: "Your restrictions", text: "Pick them once: allergies, diets, religious rules." },
+      { title: "Snap the menu", text: "Every dish gets OK, Check or Avoid, with the reason." },
+      { title: "Ask & order", text: "Show the staff a question or your order in Cantonese." },
+    ],
+    open: "Open WTFood",
+    study: "Take our 5-minute study",
+    project: "A student project for GE2340 at City University of Hong Kong.",
+  },
+
   study: {
     title: "WTFood user study",
     intro: "Help us test WTFood, an app that checks Chinese menus against your dietary restrictions. It takes about 5 minutes.",

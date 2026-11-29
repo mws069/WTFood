@@ -49,3 +49,11 @@ AGENTS.md
 
 # Supabase CLI local state
 supabase/.temp/
+
+# LaTeX build files (report/)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

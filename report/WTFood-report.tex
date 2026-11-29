@@ -1,0 +1,206 @@
+% GE2340 Phase 2 report – Group 37 (WTFood)
+\documentclass{article}
+
+% Numeric citations: the template's thebibliography does not work with natbib's author-year mode.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{ge2340_project}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc}
+\usepackage{CJKutf8}
+\newcommand{\zh}[1]{\begin{CJK}{UTF8}{bsmi}#1\end{CJK}}
+
+% WTFood colours (same as the app)
+\definecolor{brand}{HTML}{1677FF}
+\definecolor{brandlight}{HTML}{E8F1FF}
+\definecolor{okc}{HTML}{00B578}
+\definecolor{checkc}{HTML}{FF8F1F}
+\definecolor{avoidc}{HTML}{FF3141}
+\definecolor{aone}{HTML}{6250D6}
+\definecolor{atwo}{HTML}{E87BA4}
+\definecolor{athree}{HTML}{2A78D6}
+\definecolor{greyc}{HTML}{A3A3A3}
+
+\title{Phase 2: AI Project Report\\
+\large WTFood: An AI Menu Checker for Students with Dietary Restrictions}
+
+\author{
+  Maximilian Schiller (Student ID: 40179192)\\
+  \texttt{mschiller2-c@my.cityu.edu.hk}
+  \And
+  Isabella Li Puma (Student ID: 40174516)\\
+  \texttt{ilipuma2-c@my.cityu.edu.hk}
+  \AND
+  Kristiine Hays (Student ID: 40175064)\\
+  \texttt{khyhays2-c@my.cityu.edu.hk}
+  \And
+  Sofija Anderson (Student ID: 40175193)\\
+  \texttt{sanderson3-c@my.cityu.edu.hk}
+}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Project repository (if applicable):} \url{https://github.com/mws069/WTFood}\\
+\textbf{Project demo or supplementary link (if applicable):} \url{https://wtfood.maximilian-schiller.com/explained}
+
+\section{Introduction \& Problem Recap}
+More than 1,000 new international and about 700 exchange students joined CityU in 2026/27~\cite{cityu2026}. Most cannot read Chinese, yet menus in local restaurants, ordering kiosks and many food labels are in Chinese only~\cite{cfs}. Translation apps translate names word by word (\emph{bo lo yau} \zh{菠蘿油} becomes ``pineapple oil''; it is a buttered bun) and say nothing about hidden ingredients such as oyster sauce, lard or shrimp paste. For students with allergies, intolerances or religious and vegetarian diets this makes eating out risky, and asking staff is hard without Cantonese.
+
+We built \textbf{WTFood}, a mobile web app (PWA): a student enters their dietary restrictions once (15 restrictions in three groups), photographs a menu, kiosk screen or label, and gets every item translated with its likely ingredients and a verdict \textbf{OK}, \textbf{Check} (uncertain, ask staff) or \textbf{Avoid} (with the reason). As in the proposal, a wrong OK is far more serious than an unnecessary Check; the primary target is a \emph{safety recall} of at least 95\,\%, and at least 85\,\% of users should feel confident with the app. We implemented and compared all three approaches from Phase~1. \textbf{Main outcome:} the two vision-model approaches reach 93.6\,\% and 93.2\,\% safety recall on 27 real menu photos (645 dishes), twice the rules-only baseline (45.9\,\%), but slightly below the target; in a user study with 44 participants, confidence of at least 4/5 rose from 20\,\% to 86\,\% and unsafe orders fell from 106 to 12.
+
+\section{Data Collection \& Methodology}
+\textbf{Test photos.} The team collected 43 photos of real Hong Kong menus (own photos and screenshots). We removed three English-only menus (out of scope) and one screenshot showing a guest's name (privacy), leaving 39 photos. Each photo was re-encoded and resized in the browser (max.\ 2000\,px), which strips EXIF/GPS metadata, and stored privately under its SHA-256 hash. The photos were split by hash into a \textbf{test set} of 27 photos (645 items) and 12 \textbf{knowledge-base-only} photos (341 items), whose dishes were added to A3's database so that A3 is never tested on dishes it was built from. All photos are menus; we did not manage to collect food labels or kiosk screens in time.
+
+\textbf{Ground truth.} For each item we recorded the Chinese text, the correct English name, the ingredients really in the dish (from a fixed list of 94 ingredients, including hidden ones) and tags (\emph{hidden ingredient}: 459 items, \emph{slang}: 95, \emph{handwritten}: 3). The restrictions an item is unsuitable for are derived with the same rule engine as the app, giving \textbf{2,976 (item, restriction) pairs} that must not be shown as OK. To make labelling feasible, the answers were pre-filled by a vision model with a separate prompt and then accepted by the team; only a few photos were reviewed item by item, which we discuss as a limitation.
+
+\textbf{Metrics.} Predicted items are matched one-to-one to ground-truth items by character-bigram Dice similarity~\cite{dice} of the Chinese text ($\geq 0.5$). \emph{Safety recall} is the share of unsuitable pairs whose verdict is not OK, where items an approach did not find count as failures; the failures are the \emph{dangerous greens}. \emph{Warning precision} is the share of Check/Avoid verdicts (found items $\times$ all restrictions) that were needed. We also report the item detection rate, latency and API cost per photo, and results by restriction and tag.
+
+\textbf{User study.} A public, anonymous study page with explicit consent (no name, e-mail or account). Within-subject design: three real menus, each with a scenario (shellfish allergy, no pork, vegetarian) and four dishes, two of them unsuitable (e.g.\ ``Grandma's tofu'' contains minced pork). Participants chose \emph{Order}, \emph{Ask staff first} or \emph{Don't order} for each dish and rated their confidence (1--5), first with the photo only (any tool they normally use) and then with WTFood's result, which was the real A3 output for these photos. A decision is \emph{unsafe} if an unsuitable dish is ordered and \emph{too careful} if a suitable dish is not ordered.
+
+\textbf{Privacy and safety.} User scan photos are never stored; only anonymous statistics (approach, item count, latency, cost) are logged. Dietary restrictions are health data under the Hong Kong PDPO~\cite{pdpo} and are stored only after explicit consent and deleted with the account. Every table has row-level security, tested for logged-out visitors, users and team members (60 checks). Text in photos is treated strictly as data to prevent prompt injection~\cite{greshake}.
+
+\section{Implementation Details}
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    node distance=3.5mm,
+    box/.style={draw=brand, rounded corners=3pt, fill=brandlight, align=center, font=\scriptsize, minimum height=10mm, text width=23mm, execute at begin node={\hyphenpenalty=10000\relax}},
+    rule/.style={draw=brand, rounded corners=3pt, fill=brand, text=white, align=center, font=\scriptsize\bfseries, minimum height=10mm, text width=16mm},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=brand}]
+    \node[box] (photo) {Photo + restrictions\\(EXIF removed)};
+    \node[box, right=of photo] (ai) {A1: OCR, DeepL, dictionary\\A2/A3: vision model};
+    \node[box, right=of ai] (kb) {A3: 3 nearest dishes in knowledge base};
+    \node[rule, right=of kb] (eng) {Rule engine};
+    \node[align=center, font=\scriptsize, right=3mm of eng] (out) {\textcolor{okc}{\textbf{OK}}\\\textcolor{checkc}{\textbf{Check}}\\\textcolor{avoidc}{\textbf{Avoid}}};
+    \draw[arr] (photo) -- (ai); \draw[arr] (ai) -- (kb); \draw[arr] (kb) -- (eng); \draw[arr] (eng) -- (out);
+  \end{tikzpicture}
+  \caption{Pipeline. Models only extract items and ingredients with a certainty; one deterministic rule engine decides the verdict for all approaches.}
+  \label{fig:workflow}
+\end{figure}
+
+\textbf{System.} WTFood is a Next.js/TypeScript web app on Vercel with Supabase (Postgres, authentication, private storage) as backend. A scan is one request: the server checks login, consent and a daily limit (30 scans), runs the chosen approach and streams each item to the phone as soon as it is ready. Every model output is validated against a schema with zod; invalid output is retried once.
+
+\textbf{A1 -- OCR, translation and dictionary (no AI model).} A PaddleOCR (PP-OCR~\cite{ppocr}) service on Google Cloud Run returns text lines with confidence; menu lines become items (prices and headings removed), DeepL translates the names, and 190 Chinese ingredient terms (e.g.\ \zh{花生}, \zh{豬油}, \zh{蠔油}) are looked up, longest match first. Only ingredients written on the menu are found; low OCR confidence leads to Check.
+
+\textbf{A2 -- vision-language model.} One call to an OpenAI vision model~\cite{llava} with the photo and structured JSON output: items in menu order, English names, Jyutping, a short description and likely ingredients, each with a certainty (\emph{listed, always, usually, sometimes}).
+
+\textbf{A3 -- hybrid (default for users).} The vision model reads the photo as in A2; each item is then matched to its $k=3$ nearest dishes in our knowledge base by bigram similarity of the Chinese name and aliases. With a match ($\geq 0.75$), the ingredients come from our entry instead of the model (retrieval-augmented, cf.~\cite{rag}), and the result shows which entry was used. The knowledge base holds 359 dishes (about 50 seeded from public recipes with sources, the rest from the knowledge-base photos), 190 terms and 94 ingredients with categories (e.g.\ lard $\rightarrow$ pork, animal fat, meat).
+
+\textbf{Rule engine.} A forbidden ingredient with certainty listed/always/usually gives Avoid, with certainty \emph{sometimes} gives Check; unrecognised items, items without ingredients and low OCR confidence give Check; meat of unknown slaughter gives Check for halal. A model can never produce OK directly. 160 unit tests cover every restriction.
+
+\textbf{Interface and Lab.} Results show a summary bar, verdict pills with icon and word (never colour alone), reasons, an \emph{Ask staff} card in Traditional Chinese with Jyutping, an order card and a voice translator. A team-only \emph{Lab} supports test-photo upload, a ground-truth editor, evaluation runs with caching by photo hash and configuration, a review view with correctable item matching, metric dashboards, CSV export and a demo mode that runs A1--A3 side by side.
+
+\textbf{Deviations from the proposal.} The first A3 used OCR and a text-only model; it produced poor dish names and no descriptions, so we rebuilt it on the vision model. When no dish matches, A3 keeps the model's estimate (marked as such) instead of always answering Check. We used OpenAI models instead of Claude.
+
+\section{Results \& Evaluation}
+\begin{table}[t]
+  \centering
+  \caption{Results on the test set (27 photos, 645 items, 2,976 unsuitable pairs). Latency is the median per photo in batch runs.}
+  \label{tab:main-results}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Metric & A1 rules & A2 vision & A3 hybrid \\
+    \midrule
+    Safety recall $\uparrow$ (target 95\,\%) & 45.9\,\% & \textbf{93.6\,\%} & 93.2\,\% \\
+    Dangerous greens $\downarrow$ & 1,611 & \textbf{192} & 203 \\
+    Warning precision $\uparrow$ & 51.6\,\% & \textbf{81.5\,\%} & 80.6\,\% \\
+    Check rate & 23.0\,\% & 11.4\,\% & 11.2\,\% \\
+    Items found $\uparrow$ & 74.9\,\% & \textbf{95.8\,\%} & 95.2\,\% \\
+    Recall, hidden-ingredient items & 45.1\,\% & 93.8\,\% & 93.4\,\% \\
+    Recall, slang items & 53.3\,\% & 93.8\,\% & 92.9\,\% \\
+    Latency per photo (median / p95) $\downarrow$ & \textbf{10\,s / 19\,s} & 104\,s / 266\,s & 103\,s / 257\,s \\
+    API cost per photo $\downarrow$ & \textbf{\$0} & \$0.093 & \$0.093 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Approaches.} Table~\ref{tab:main-results} shows the evaluation. The rules baseline A1 misses more than half of all unsuitable pairs: it can only see ingredients that are written down, and it misses a quarter of the items. Both vision approaches find about 95\,\% of the items and catch 93\,\% of the unsuitable pairs at 81\,\% warning precision, but none reaches the 95\,\% target. They are slow (about 100\,s per full menu in our batch runs; in the app the first dish appears after about 20\,s because results are streamed) and cost about \$0.09 per photo.
+
+\textbf{A3 versus A2.} Contrary to our proposal, the hybrid is not safer than the plain vision model. The reason is coverage: only 38 of the 637 items A3 read (6\,\%) matched a dish in our knowledge base, so for 94\,\% of the items A3 behaves like A2. Where it matched, warning precision was higher (89.7\,\% vs.\ 80.0\,\% for unmatched items), but recall was lower (94.1\,\% vs.\ 97.1\,\%), because some draft entries were incomplete; for example, our satay beef noodle entry (\zh{沙嗲牛肉麵}) did not list soy, and A3 trusted it.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.47\linewidth, height=4.6cm, xbar, bar width=6pt, xmin=50, xmax=100,
+      symbolic y coords={Sesame,No alcohol,Shellfish,Soy,Gluten,Vegetarian,Halal,Peanut},
+      ytick=data, y tick label style={font=\scriptsize}, x tick label style={font=\scriptsize},
+      xlabel={\scriptsize A3 safety recall (\%)}, nodes near coords, nodes near coords style={font=\tiny},
+      enlarge y limits=0.08, axis x line*=bottom, axis y line*=left,
+      extra x ticks={95}, extra x tick style={grid=major, major grid style={dashed,black}, tick label style={font=\scriptsize\bfseries}}]
+      \addplot[fill=athree, draw=none] coordinates {(70.3,Sesame) (81.0,No alcohol) (90.3,Shellfish) (93.2,Soy) (94.3,Gluten) (96.2,Vegetarian) (96.9,Halal) (100,Peanut)};
+    \end{axis}
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}[baseline]
+    \begin{axis}[
+      width=0.45\linewidth, height=4.6cm, ybar, area legend, bar width=9pt, ymin=0, ymax=100,
+      symbolic x coords={Confident,Correct,Unsafe},
+      xticklabels={{Confident\\($\geq$4/5)},{Correct\\decisions},{Unsafe dish\\ordered}}, xtick=data,
+      x tick label style={font=\scriptsize, align=center}, y tick label style={font=\scriptsize},
+      ylabel={\scriptsize \% of participants / decisions}, nodes near coords, nodes near coords style={font=\tiny},
+      legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none},
+      axis x line*=bottom, axis y line*=left, enlarge x limits=0.25]
+      \addplot[fill=greyc, draw=none] coordinates {(Confident,20.5) (Correct,62.7) (Unsafe,40.2)};
+      \addplot[fill=athree, draw=none] coordinates {(Confident,86.4) (Correct,90.2) (Unsafe,4.5)};
+      \legend{Photo only, With WTFood}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Left: A3 safety recall by restriction (dashed line: 95\,\% target). Right: user study, 44 participants and 528 decisions.}
+  \label{fig:results}
+\end{figure}
+
+\textbf{Failure cases.} Of A3's 203 dangerous greens, 115 (57\,\%) are items that were not found at all, mostly on long, dense menus. Most of the others concern optional seasonings: Shaoxing wine and sesame oil are often, but not always, part of a dish, so the model left them out while our ground truth included them; this explains the weak recall for \emph{no alcohol} (81\,\%) and \emph{sesame} (70\,\%) in Fig.~\ref{fig:results}. Peanut (100\,\%), halal (96.9\,\%) and vegetarian (96.2\,\%) work best.
+
+\textbf{User study.} 44 people took part (25 exchange, 8 international and 11 local students; 26 with a dietary restriction). With WTFood, 86.4\,\% were confident ($\geq$4/5 on average), compared to 20.5\,\% with the photo only, meeting the 85\,\% target. Correct decisions rose from 62.7\,\% to 90.2\,\%, unsafe orders fell from 106 to 12 (from 40.2\,\% to 4.5\,\% of the 264 decisions on unsuitable dishes), and over-cautious decisions fell from 91 to 40. Example: 48\,\% would have ordered ``Grandma's tofu'' as vegetarians without the app, 5\,\% with it. Participants rated the results as easy to understand (4.7/5) and would use the app (4.4/5).
+
+\section{Discussion}
+\textbf{Strengths.} Separating reading (models) from deciding (rules) made the system explainable and consistent: every verdict comes with a reason, all approaches are judged by the same rules, and unknown items default to Check. Vision models handle what made A1 fail: menu layout, slang and hidden ingredients. The study suggests the practical value: with the app, students ordered unsafe dishes far less often while also being less over-cautious.
+
+\textbf{Weaknesses and risks.} 93\,\% safety recall means that about one in fourteen unsuitable pairs still looks safe, so WTFood must support, never replace, asking staff; the app says so and offers the question in Cantonese. Answers take one to two minutes for long menus and cost about \$0.09 per photo. Vision models can also hallucinate~\cite{hallucination}; our grounding helps only where the knowledge base knows the dish.
+
+\textbf{Limitations of our evaluation.} (1) The ground truth was pre-filled by a model of the same family as A2/A3 and only partly reviewed by us, which probably favours A2 and A3 over A1 and may also hide disagreements about optional ingredients. (2) The test set contains only menus from a small number of restaurants; labels and kiosks are untested. (3) The study measured one session with fixed results on three menus, not real use over weeks. (4) Latency was measured in batch runs with several photos in parallel.
+
+\textbf{Team experiences and lessons.} Our first A3 (OCR plus a text model) looked better on paper but failed on real menus, and rebuilding it on the photo was our most important change. Writing the ground truth by hand for 986 items was not feasible in our time frame; AI assistance made it possible but weakened the evaluation. Our biggest surprise was that the knowledge base, the core idea of our proposal, covered only 6\,\% of real dishes: the quality of retrieval depends on the data more than on the model. Building a Lab tool early paid off: caching by photo hash made reruns free and kept results reproducible.
+
+\textbf{Responsible deployment.} Before real use, the knowledge base needs verified entries with sources, staff phrases need review by native speakers, and the test set needs fully human-checked answers, food labels and kiosks.
+
+\section{Conclusion}
+WTFood turns photos of Chinese menus into per-dish verdicts for 15 dietary restrictions, with a rule engine as the single place for safety decisions. On 27 real menus, the vision-based approaches A2 and A3 reach about 93\,\% safety recall, twice the rules-only baseline, and the user study met its confidence target (86\,\%) while reducing unsafe orders by 89\,\%. Our main finding is that the hybrid approach is limited by its knowledge base, which matched only 6\,\% of real dishes. The principal limitations are the AI-assisted ground truth and the missing labels and kiosks. The most promising next step is a larger, verified dish database together with a fully human-checked test set.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{cityu2026}
+CityUHK, ``CityUHK welcomes new students,'' press release, 1 Sep. 2026.
+\bibitem{cfs}
+Centre for Food Safety, ``Food labelling requirements for prepackaged food (Cap.~132W),'' cfs.gov.hk, 2026.
+\bibitem{dice}
+L.~R.~Dice, ``Measures of the amount of ecologic association between species,'' \emph{Ecology}, 26(3):297--302, 1945.
+\bibitem{pdpo}
+Hong Kong SAR, ``Personal Data (Privacy) Ordinance (Cap.~486),'' elegislation.gov.hk.
+\bibitem{greshake}
+K.~Greshake et al., ``Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,'' ACM AISec, 2023.
+\bibitem{ppocr}
+Y.~Du et al., ``PP-OCR: A practical ultra lightweight OCR system,'' arXiv:2009.09941, 2020.
+\bibitem{llava}
+H.~Liu, C.~Li, Q.~Wu, and Y.~J.~Lee, ``Visual instruction tuning,'' NeurIPS, 2023.
+\bibitem{rag}
+P.~Lewis et al., ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' NeurIPS, 2020.
+\bibitem{hallucination}
+Y.~Li et al., ``Evaluating object hallucination in large vision-language models,'' EMNLP, 2023.
+\end{thebibliography}
+
+\end{document}
