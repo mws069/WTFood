@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ExternalLink, FileDown } from "lucide-react";
 import { s } from "@/lib/strings";
-import { BACKGROUNDS, studyAnswersSchema, summarize } from "@/lib/study";
+import { BACKGROUNDS, studyAnswersSchema, studyBreakdown, summarize } from "@/lib/study";
 import { createClient } from "@/lib/supabase/server";
 import { pct } from "../runs/format";
-import { StudyChart } from "./study-chart";
+import { StudyCharts } from "./study-chart";
 
 const TARGET = 0.85;
 const avg = (v: number | null) => (v === null ? s.dashboard.notApplicable : v.toFixed(2));
@@ -76,12 +76,7 @@ export default async function StudyResultsPage() {
               </div>
             ))}
           </div>
-          <StudyChart
-            data={[
-              { metric: t.confident, before: (share(sum.confidentWithout) ?? 0) * 100, after: (share(sum.confidentWithApp) ?? 0) * 100 },
-              { metric: t.correct, before: (sum.correctRate.before ?? 0) * 100, after: (sum.correctRate.after ?? 0) * 100 },
-            ]}
-          />
+          <StudyCharts data={studyBreakdown(valid.map((v) => v.answers))} />
           <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
             <section className="card flex flex-col gap-2">
               <h2 className="font-bold">{t.background}</h2>

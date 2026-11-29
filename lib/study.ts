@@ -188,3 +188,73 @@ export function summarize(all: StudyAnswers[]): StudySummary {
     wouldUse: mean(all.map((a) => a.wouldUse)),
   };
 }
+
+// ------------------------------------------------------------------ charts
+
+export type Outcome = "correct" | "cautious" | "unsafe";
+export const OUTCOMES: Outcome[] = ["correct", "cautious", "unsafe"];
+
+// correct: the right call; cautious: a safe dish not ordered (asked or
+// skipped) – costs a meal, not health; unsafe: an unsuitable dish ordered.
+export function outcomeOf(option: StudyOption, choice: Choice): Outcome {
+  if (option.unsafe) return choice === "order" ? "unsafe" : "correct";
+  return choice === "order" ? "correct" : "cautious";
+}
+
+type Rounds<T> = { before: T; after: T };
+
+export type StudyBreakdown = {
+  // All decisions (participants × tasks × 4 dishes) by outcome.
+  outcomes: Rounds<Record<Outcome, number>>;
+  // Every unsuitable dish: how many participants would have ordered it.
+  unsafeDishes: { task: string; restriction: string; zh: string; en: string; before: number; after: number; of: number }[];
+  // Confidence answers (one per participant and task) per value 1–5.
+  confidence: Rounds<number[]>;
+  // Per menu: correct decisions.
+  perTask: { task: string; restriction: string; before: number; after: number; of: number }[];
+};
+
+export function studyBreakdown(all: StudyAnswers[]): StudyBreakdown {
+  const zero = () => ({ correct: 0, cautious: 0, unsafe: 0 });
+  const outcomes = { before: zero(), after: zero() };
+  const confidence = { before: [0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0] };
+  const unsafeDishes = STUDY_TASKS.flatMap((task) =>
+    task.options
+      .filter((o) => o.unsafe)
+      .map((o) => ({
+        task: task.id,
+        restriction: task.restriction,
+        zh: o.zh,
+        en: task.app.find((a) => a.zh === o.zh)?.en ?? o.zh,
+        before: 0,
+        after: 0,
+        of: 0,
+      })),
+  );
+  const perTask = STUDY_TASKS.map((task) => ({ task: task.id, restriction: task.restriction, before: 0, after: 0, of: 0 }));
+
+  for (const answers of all) {
+    answers.tasks.forEach((t, i) => {
+      const at = STUDY_TASKS.findIndex((x) => x.id === t.id);
+      const index = at >= 0 ? at : i;
+      const task = STUDY_TASKS[index];
+      for (const round of ["before", "after"] as const) {
+        confidence[round][t[round].confidence - 1]++;
+        t[round].choices.forEach((choice, n) => {
+          const option = task.options[n];
+          if (!option) return;
+          const outcome = outcomeOf(option, choice);
+          outcomes[round][outcome]++;
+          if (outcome === "correct") perTask[index][round]++;
+          if (option.unsafe) {
+            const dish = unsafeDishes.find((d) => d.task === task.id && d.zh === option.zh)!;
+            if (choice === "order") dish[round]++;
+            if (round === "before") dish.of++;
+          }
+        });
+      }
+      perTask[index].of += task.options.length;
+    });
+  }
+  return { outcomes, unsafeDishes, confidence, perTask };
+}

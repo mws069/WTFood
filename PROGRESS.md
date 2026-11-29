@@ -9,6 +9,7 @@ Updated after every milestone. Newest entry on top.
 - **Demo accounts**: `npm run db:demo-users` creates or resets demo.lactose / demo.vegan / demo.halal / demo.peanut @wtfood.maximilian-schiller.com, already onboarded. The shared password comes from `DEMO_PASSWORD` in `.env.local`; it is deliberately **not** in the README (no passwords in Git).
 - **Accessibility:** grey text darkened from #8c8c8c to #6e6e6e (was 3.4:1, now 5.1:1 on white) and green/amber/red text uses darker shades (the bright colours stay for pills, buttons and icons).
 - **Loading placeholders** for the Lab and the Lexicon.
+- **Study charts (Lab → User study)**, each downloadable as SVG/PNG for the report: (1) all decisions photo only vs. with WTFood as correct / too careful / unsafe order, (2) share of participants who would have ordered each unsuitable dish, (3) confidence 1–5 distribution with the 85 % ≥ 4 target line, (4) correct decisions per menu. Checked visually with made-up answers on a temporary local page (removed again).
 - Checks: 159 unit tests, lint, types, build. The demo mode needs a team login, so it is **not tested yet** – please try it on the preview.
 - **Known issues:** brand-blue link text is 4.1:1 (fine for large text, slightly under AA for small text); error toasts were not added – errors are shown inline next to the action, which works the same on phones.
 
