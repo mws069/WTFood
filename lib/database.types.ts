@@ -213,23 +213,35 @@ export type Database = {
         Row: {
           gt_item_id: number
           id: number
+          lens_noticed: boolean | null
+          manual: boolean
           name_correct: boolean | null
           predicted_index: number | null
           run_result_id: number
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
           gt_item_id: number
           id?: never
+          lens_noticed?: boolean | null
+          manual?: boolean
           name_correct?: boolean | null
           predicted_index?: number | null
           run_result_id: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
           gt_item_id?: number
           id?: never
+          lens_noticed?: boolean | null
+          manual?: boolean
           name_correct?: boolean | null
           predicted_index?: number | null
           run_result_id?: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -244,6 +256,13 @@ export type Database = {
             columns: ["run_result_id"]
             isOneToOne: false
             referencedRelation: "run_results"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "item_matches_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -280,7 +299,9 @@ export type Database = {
       }
       run_results: {
         Row: {
+          cached_from: number | null
           cost_usd: number | null
+          created_at: string
           error: string | null
           id: number
           latency_ms: number | null
@@ -289,7 +310,9 @@ export type Database = {
           test_case_id: number
         }
         Insert: {
+          cached_from?: number | null
           cost_usd?: number | null
+          created_at?: string
           error?: string | null
           id?: never
           latency_ms?: number | null
@@ -298,7 +321,9 @@ export type Database = {
           test_case_id: number
         }
         Update: {
+          cached_from?: number | null
           cost_usd?: number | null
+          created_at?: string
           error?: string | null
           id?: never
           latency_ms?: number | null
@@ -307,6 +332,13 @@ export type Database = {
           test_case_id?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "run_results_cached_from_fkey"
+            columns: ["cached_from"]
+            isOneToOne: false
+            referencedRelation: "run_results"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "run_results_run_id_fkey"
             columns: ["run_id"]
@@ -327,26 +359,35 @@ export type Database = {
         Row: {
           approach: string
           config: Json
+          finished_at: string | null
           id: number
           notes: string | null
           started_at: string
           started_by: string | null
+          test_case_ids: number[]
+          use_cache: boolean
         }
         Insert: {
           approach: string
           config?: Json
+          finished_at?: string | null
           id?: never
           notes?: string | null
           started_at?: string
           started_by?: string | null
+          test_case_ids?: number[]
+          use_cache?: boolean
         }
         Update: {
           approach?: string
           config?: Json
+          finished_at?: string | null
           id?: never
           notes?: string | null
           started_at?: string
           started_by?: string | null
+          test_case_ids?: number[]
+          use_cache?: boolean
         }
         Relationships: [
           {

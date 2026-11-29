@@ -4,10 +4,11 @@ import { runA2, ScanFailedError, type OnItem } from "@/lib/approaches/a2";
 import { runA3 } from "@/lib/approaches/a3";
 import { OcrUnavailableError } from "@/lib/approaches/ocr";
 import { hkdRate, type Rate } from "@/lib/currency";
-import { ingredientByKey, type Category } from "@/lib/ingredients";
+import { ingredientByKey } from "@/lib/ingredients";
 import { onboardingStep, getCurrentProfile } from "@/lib/profile";
 import { RESTRICTION_KEYS } from "@/lib/restrictions";
 import { KINDS, type Approach, type DishCategory, type KbDish, type Kind, type ScanItem } from "@/lib/scan-schema";
+import { verdictInput } from "@/lib/scan-verdict";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { verdictFor, type Verdict } from "@/lib/verdict";
 
@@ -63,12 +64,7 @@ function dedupe<T extends { name_en: string; certainty: string }>(list: T[]): T[
 
 // The rule engine decides, never the model.
 function toResultItem(item: ScanItem, position: number, kind: Kind, restrictions: string[], friends: string[]): ResultItem {
-  const input = {
-    ingredients: item.ingredients.map((i) => ({ key: i.key, certainty: i.certainty, name: i.name_en, categories: i.categories as Category[] })),
-    recognised: item.recognised,
-    lowConfidence: item.low_confidence,
-    isLabel: kind === "label",
-  };
+  const input = verdictInput(item, kind);
   const { verdict, reasons } = verdictFor(input, restrictions);
   return {
     // Position on the photo (reading order), so users can count along the menu.

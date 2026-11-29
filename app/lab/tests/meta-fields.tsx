@@ -6,7 +6,7 @@ import { s } from "@/lib/strings";
 
 export type Meta = { kind: Kind; venue: string; source: string; split: Split; tags: string; notes: string };
 
-function Choice<T extends string>({ label, options, value, onChange, text }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void; text: (v: T) => string }) {
+export function Choice<T extends string>({ label, options, value, onChange, text }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void; text: (v: T) => string }) {
   return (
     <fieldset className="flex flex-col gap-1">
       <legend className="label mb-1">{label}</legend>
